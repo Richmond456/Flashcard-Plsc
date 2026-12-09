@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172e2b"><title>Spanish 1 · Practice Studio</title>
+<style>
+:root{color-scheme:light;--paper:#fcfaf4;--ink:#172e2b;--muted:#4a615c;--line:#d9e1d7;--green:#176653;--lime:#d9f59b;--err:#8a281a;--serif:Georgia,serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}main{width:min(100% - 32px,760px);margin:auto;padding:36px 0 35px}header{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(22px,5vw,38px);margin-bottom:20px}header p{max-width:53ch;margin:10px 0 0;color:#e1ede4}h1,h2{font-family:var(--serif);line-height:1.12;margin:.3rem 0}h1{font-size:clamp(2.1rem,7vw,3.5rem)}h2{font-size:clamp(1.4rem,5vw,2rem);overflow-wrap:anywhere}.eyebrow{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--lime)}.panel{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(16px,4vw,25px);margin-bottom:16px}.settings{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.settings>label{flex:1 1 12rem;font-weight:700}select,input{width:100%;font:inherit;margin-top:5px;padding:10px 12px;border:1px solid #8aa399;border-radius:10px;background:white;color:var(--ink)}button{font:inherit;cursor:pointer;border:1px solid #8aa399;border-radius:10px;padding:10px 15px;background:#fff;color:var(--ink);font-weight:650;min-height:44px}button:hover:not(:disabled){background:#edf5eb}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #24806c;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover:not(:disabled){background:#114f41}button:disabled{cursor:default}.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;font-weight:650}progress{width:100%;height:9px;accent-color:var(--green);margin:9px 0 18px}.tag{color:var(--green);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;margin:0 0 .45rem}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}.option{text-align:left;overflow-wrap:anywhere;font-weight:550}.option.right{background:#def4d6;border-color:#438455}.option.wrong{background:#fcebe5;border-color:#b86e5f}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.feedback{border-left:4px solid var(--green);padding:9px 12px;background:#ecf5ec;margin:16px 0 0}.feedback.bad{border-color:#b35340;background:#faede8}.feedback:empty{display:none}.tip{font-size:.92rem;color:var(--muted)}.flash{margin-top:15px;background:#f1f6ee;padding:15px;border-radius:12px}.flash strong{display:block;font-size:1.2rem}footer{font-size:.9rem;color:var(--muted)}a{color:var(--green)}[hidden]{display:none!important}@media(max-width:440px){main{padding-top:18px}.options{grid-template-columns:1fr}.settings>button{width:100%}}
+</style></head><body><main>
+<header><div class="eyebrow">Study studio / 01</div><h1>Spanish 1 Review</h1><p>Practice the patterns with fresh examples, then try your printed worksheet without looking.</p></header>
+<section class="panel settings" aria-label="Study settings">
+<label>Mode<select id="mode"><option value="quiz">Multiple choice</option><option value="flash">Flashcards</option><option value="write">Write it from memory</option></select></label>
+<label>Topic<select id="topic"><option value="">Mixed review</option></select></label>
+<button class="primary" id="start" type="button">Start a round</button>
+</section>
+<section id="round" class="panel" aria-label="Practice round"><div class="status"><span id="count"></span><span id="score"></span></div><progress id="progress" aria-label="Round progress"></progress>
+<p id="tag" class="tag"></p><h2 id="prompt" tabindex="-1"></h2>
+<div id="options" class="options"></div>
+<form id="write" hidden><label for="entry">Your answer in Spanish</label><input id="entry" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="controls"><button class="primary" type="submit">Check answer</button><button id="skip" type="button">Show answer</button></div><p class="tip">Accents and punctuation won’t affect the score. The card shows the fully spelled answer.</p></form>
+<div id="flash" class="flash" hidden></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div class="controls"><button id="flip" class="primary" type="button" hidden>Reveal answer</button><button id="next" class="primary" type="button" hidden>Next</button><button id="retry" type="button" hidden>Retry missed</button></div></section>
+<noscript><p>Turn on JavaScript to use the practice modes.</p></noscript>
+<footer>Best scores stay on this device. <a href="../span1-verb-quiz/">Open the separate verb quiz</a>.</footer>
+</main><script>
+'use strict';
+const groups={
+'Personal questions':[
+['Ask someone where they live.','¿Dónde vives?','Use dónde for location.'],
+['Ask someone where they’re from.','¿De dónde eres?','De dónde means from where.'],
+['Ask someone what they study.','¿Qué estudias?','Qué means what.'],
+['Ask someone when they study.','¿Cuándo estudias?','Cuándo asks when.'],
+['Ask someone who their professor is.','¿Quién es tu profesor?','Quién asks who.','¿Quién es tu profesora?']],
+'Subject pronouns':[
+['Which pronoun means “I”?','yo'],['Which pronoun means informal singular “you”?','tú'],['Which pronoun means formal singular “you”?','usted'],['Which pronoun means “we” for an all-female group?','nosotras'],['Which pronoun means informal plural “you” in Spain, for a mixed group?','vosotros'],['Which pronoun means plural “you” across Latin America?','ustedes'],['Which pronoun means “they” for an all-female group?','ellas']],
+'Gustar':[
+['A mí, ___ los videojuegos.','me gustan','Los videojuegos is plural.'],['A ti, no ___ cocinar.','te gusta','An infinitive takes gusta.'],['A él, ___ las matemáticas.','le gustan','Las matemáticas is plural.'],['A ella, ___ el café.','le gusta','El café is singular.'],['A nosotros, ___ nadar.','nos gusta','An infinitive takes gusta.'],['A vosotros, ___ los museos.','os gustan','Los museos is plural.'],['A ellas, no ___ el té.','les gusta','The no is already written.'],['A ustedes, ___ los conciertos.','les gustan','Los conciertos is plural.'],['A usted, ___ caminar.','le gusta','An infinitive takes gusta.']],
+'Telling time':[
+['Write 1:20 as a full sentence.','Es la una y veinte.','Only one o’clock uses Es la.'],['Write 2:15 as a full sentence.','Son las dos y cuarto.','Y cuarto means a quarter past.','Son las dos y quince.'],['Write 7:30 as a full sentence.','Son las siete y media.','Y media means half past.','Son las siete y treinta.'],['Write 9:50 using menos.','Son las diez menos diez.','It’s ten minutes before ten.'],['Write 4:45 using menos.','Son las cinco menos cuarto.','Count back from five.','Son las cinco menos quince.'],['Write 6:20 as a full sentence.','Son las seis y veinte.'],['Say “It is noon.”','Es mediodía.','Mediodía means noon.','Es el mediodía.']],
+'Numbers':[
+['Write 16 in Spanish.','dieciséis'],['Write 22 in Spanish.','veintidós'],['Write 31 in Spanish.','treinta y uno'],['Write 45 in Spanish.','cuarenta y cinco'],['Write 56 in Spanish.','cincuenta y seis'],['Write 68 in Spanish.','sesenta y ocho'],['Write 74 in Spanish.','setenta y cuatro'],['Write 81 in Spanish.','ochenta y uno'],['Write 99 in Spanish.','noventa y nueve'],['Write 102 in Spanish.','ciento dos','Use ciento before the extra number.']],
+'Possessives':[
+['“My notebooks”: ___ cuadernos.','mis','The noun is plural.'],['“Your (tú) backpack”: ___ mochila.','tu','Possessive tu has no accent.'],['“Your (tú) bags”: ___ bolsas.','tus'],['“Her friends”: ___ amigos.','sus'],['“His sister”: ___ hermana.','su'],['“Our school”: ___ escuela.','nuestra','Escuela is feminine singular.'],['“Our cousins” (all female): ___ primas.','nuestras'],['“Our books”: ___ libros.','nuestros'],['“Our favorite sport”: ___ deporte favorito.','nuestro']],
+'Question words':[
+['Which word asks for a direction or destination?','¿Adónde?','Adónde means where to.','¿A dónde?'],['Which word asks for a location?','¿Dónde?'],['Which phrase asks where something comes from?','¿De dónde?'],['Which phrase asks for a reason?','¿Por qué?'],['Which word asks for a method, “how”?','¿Cómo?'],['Which word asks about time, “when”?','¿Cuándo?'],['Which word asks “how many” before a feminine plural noun?','¿Cuántas?']],
+'Vocabulary':[
+['Which verb means “to know a fact”?','saber','Use saber for facts and knowing how.'],['Which verb means “to be familiar with a place”?','conocer','Use conocer for familiarity with people or places.'],['Which word means “to bring”?','traer'],['Which word means “to leave” or “to go out”?','salir'],['Which word means “to listen”?','escuchar'],['Which verb means “to look for”?','buscar'],['Which verb means “to open”?','abrir']]
+};
+const items=Object.entries(groups).flatMap(([topic,rows])=>rows.map(([question,answer,note,...alt],index)=>({id:topic+index,topic,question,answer,note,alt})));
+const $=id=>document.getElementById(id);
+const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ');
+function shuffle(xs){const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function isCorrect(q,s){return [q.answer,...q.alt].some(a=>norm(a)===norm(s));}
+function choices(q){
+ let pool=groups[q.topic].map(row=>row[1]);
+ if(q.topic==='Gustar'){const [p,v]=q.answer.split(' ');pool=[p+' '+(v==='gusta'?'gustan':'gusta'),...shuffle(['me','te','le','nos','os','les'].filter(x=>x!==p)).slice(0,2).map(x=>x+' '+v)];}
+ if(q.topic==='Possessives'){const near={mis:['mi','tus','sus'],tu:['tus','su','mi'],tus:['tu','sus','mis'],sus:['su','mis','tus'],su:['sus','tu','mi'],nuestra:['nuestro','nuestras','nuestros'],nuestras:['nuestra','nuestros','nuestro'],nuestro:['nuestra','nuestros','nuestras'],nuestros:['nuestro','nuestras','nuestra']};pool=near[q.answer];}
+ const wrong=shuffle([...new Set(pool)].filter(x=>!isCorrect(q,x))).slice(0,3);
+ return shuffle([q.answer,...wrong]);
+}
+for(const g of Object.keys(groups)){const o=document.createElement('option');o.value=g;o.textContent=g;$('topic').append(o);}
+let deck=[],index=0,correct=0,missed=[],answered=false,mode='quiz',topic='',active=true,retryRound=false;
+const key='span1-review-best-v1';
+function best(read){try{const data=JSON.parse(localStorage.getItem(key)||'{}');const id=mode+'|'+topic;if(read)return data[id]||0;const pct=Math.round(100*correct/deck.length);if(pct>(data[id]||0)){data[id]=pct;localStorage.setItem(key,JSON.stringify(data));}return data[id]||0;}catch{return 0;}}
+const show=(id,bool)=>{$(id).hidden=!bool;};
+function start(retry){retryRound=retry;mode=retry?mode:$('mode').value;topic=retry?topic:$('topic').value;const pool=topic?items.filter(q=>q.topic===topic):items;deck=shuffle(retry?missed:pool).slice(0,topic?pool.length:12);index=0;correct=0;missed=[];active=true;render();$('prompt').focus();}
+function render(){
+ answered=false;
+ const q=deck[index];
+ $('options').replaceChildren();$('feedback').textContent='';$('feedback').className='feedback';$('flash').replaceChildren();$('entry').value='';$('entry').disabled=false;
+ for(const id of ['write','flash','flip','next','retry'])show(id,false);
+ for(const b of $('write').querySelectorAll('button'))b.disabled=false;
+ $('progress').max=deck.length;$('progress').value=index;$('count').textContent=q?'Card '+(index+1)+' of '+deck.length:'Round complete';$('score').textContent=mode==='flash'?'Flashcards':correct+' correct';
+ if(!q){active=false;$('tag').textContent=topic||'Mixed review';$('prompt').textContent=mode==='flash'?'All cards reviewed':correct+' / '+deck.length+' correct';if(mode!=='flash'){const record=best(retryRound);$('feedback').textContent=missed.length?'Retry '+missed.length+' missed to practice them again.':'You got them all.';$('score').textContent='Best on this device: '+record+'%';show('retry',!!missed.length);}return;}
+ $('tag').textContent=q.topic;$('prompt').textContent=q.question;
+ if(mode==='quiz'){for(const v of choices(q)){const b=document.createElement('button');b.type='button';b.className='option';b.textContent=v;b.addEventListener('click',()=>grade(v,b));$('options').append(b);}}
+ if(mode==='write')show('write',true);
+ if(mode==='flash'){show('flip',true);$('flip').textContent='Reveal answer';}
+}
+function grade(v,button){if(!active||answered)return;answered=true;const q=deck[index];const ok=isCorrect(q,v);
+ if(ok)correct++;else missed.push(q);
+ for(const b of $('options').children){b.disabled=true;if(isCorrect(q,b.textContent))b.classList.add('right');else if(b===button)b.classList.add('wrong');}
+ for(const b of $('write').querySelectorAll('button'))b.disabled=true;
+ $('entry').disabled=true;$('feedback').className=ok?'feedback':'feedback bad';$('feedback').textContent=(ok?'Correct: ':'Answer: ')+q.answer+(q.note?' '+q.note:'');
+ $('score').textContent=correct+' correct';$('progress').value=index+1;show('next',true);$('next').focus();
+}
+$('start').addEventListener('click',()=>start(false));$('retry').addEventListener('click',()=>start(true));
+$('write').addEventListener('submit',e=>{e.preventDefault();if($('entry').value.trim())grade($('entry').value);});
+$('skip').addEventListener('click',()=>grade(''));
+$('next').addEventListener('click',()=>{index++;render();$('prompt').focus();});
+$('flip').addEventListener('click',()=>{const q=deck[index];if(!q)return;if($('flash').hidden){const strong=document.createElement('strong');strong.textContent=q.answer;$('flash').append(strong);if(q.note)$('flash').append(document.createTextNode(q.note));show('flash',true);show('next',true);$('progress').value=index+1;$('flip').textContent='Hide answer';}else{show('flash',false);$('flip').textContent='Reveal answer';}});
+start(false);
+</script></body></html>
