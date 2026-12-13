@@ -1,0 +1,1801 @@
+WEBVTT
+
+00:00:00.510 --> 00:00:04.222
+At nine o’clock, the campus
+bookstore loses its checkout system.
+
+00:00:04.222 --> 00:00:05.905
+By noon, it’s working again.
+
+00:00:06.175 --> 00:00:08.704
+The manager says they
+met their recovery goal.
+
+00:00:08.704 --> 00:00:12.452
+Then a student asks, “Where’s the
+order I paid for at eight fifty?”
+
+00:00:12.722 --> 00:00:14.231
+Both people could be right.
+
+00:00:14.231 --> 00:00:17.378
+That puzzle is our first case
+in Cyber four fifty four.
+
+00:00:17.648 --> 00:00:20.254
+We’ll start with chapters
+fourteen and eleven.
+
+00:00:20.254 --> 00:00:22.590
+Together they’re worth fifty two points.
+
+00:00:22.590 --> 00:00:25.279
+When a timer appears,
+try to answer out loud.
+
+00:00:26.269 --> 00:00:31.211
+Chapter fourteen, incident response. At
+the bookstore, one team investigates the
+
+00:00:31.211 --> 00:00:35.807
+outage and coordinates what happens
+next. That’s the incident response plan.
+
+00:00:36.077 --> 00:00:38.424
+The cashiers switch to paper order forms.
+
+00:00:38.424 --> 00:00:41.558
+They can still serve customers
+while checkout is down.
+
+00:00:41.558 --> 00:00:43.708
+That’s the business continuity plan.
+
+00:00:43.978 --> 00:00:48.315
+A technician brings the original
+system back from a verified backup.
+
+00:00:48.315 --> 00:00:52.594
+Restoring normal operations belongs
+to the disaster recovery plan.
+
+00:00:52.864 --> 00:00:55.594
+Before any of this, a business impact
+
+00:00:55.594 --> 00:00:57.787
+analysis helps decide
+what to restore first.
+
+00:00:57.787 --> 00:01:01.397
+Ask who depends on each system,
+and how long they can wait.
+
+00:01:02.057 --> 00:01:06.143
+Start the clock at nine. A business
+impact interview reveals that
+
+00:01:06.143 --> 00:01:09.831
+after five hours offline, the store
+can’t process today’s shipments.
+
+00:01:10.101 --> 00:01:13.640
+That gives us a maximum tolerable
+downtime of five hours.
+
+00:01:13.640 --> 00:01:16.194
+Two in the afternoon is our outer limit.
+
+00:01:16.464 --> 00:01:20.069
+Management aims to have checkout
+working within three hours.
+
+00:01:20.069 --> 00:01:23.315
+That recovery time objective
+puts the target at noon.
+
+00:01:23.585 --> 00:01:27.517
+The two hours between noon and two
+give us room for complications.
+
+00:01:27.517 --> 00:01:32.118
+If service returns at one, we missed
+the target but stayed inside the limit.
+
+00:01:32.778 --> 00:01:34.605
+Now look backward from the outage.
+
+00:01:34.605 --> 00:01:37.384
+The newest usable backup
+was made at eight thirty.
+
+00:01:37.384 --> 00:01:39.035
+Which orders could be missing?
+
+00:01:39.305 --> 00:01:42.910
+From eight thirty to nine, we have
+thirty minutes of work at risk.
+
+00:01:42.910 --> 00:01:45.930
+The student’s eight fifty
+order falls inside that gap.
+
+00:01:46.200 --> 00:01:49.489
+The business accepts only
+fifteen minutes of data loss.
+
+00:01:49.489 --> 00:01:51.710
+That’s its recovery point objective.
+
+00:01:51.710 --> 00:01:55.000
+It needed a usable copy from
+eight forty five or later.
+
+00:01:55.270 --> 00:01:58.366
+Getting back online at noon
+met the time objective.
+
+00:01:58.366 --> 00:02:01.424
+Losing thirty minutes of
+orders missed the point
+
+00:02:01.424 --> 00:02:04.193
+objective by fifteen minutes.
+Two separate grades.
+
+00:02:04.853 --> 00:02:07.613
+Your turn. Checkout fails at ten fifteen.
+
+00:02:07.613 --> 00:02:11.889
+The recovery time objective is ninety
+minutes. When is service due back?
+
+00:02:20.249 --> 00:02:25.384
+Eleven forty five. Add an hour to reach
+eleven fifteen, then add thirty minutes.
+
+00:02:25.384 --> 00:02:28.126
+You don’t need a backup
+time for this calculation.
+
+00:02:28.946 --> 00:02:30.936
+Here’s another pair people mix up.
+
+00:02:30.936 --> 00:02:34.690
+Mean time to repair tells you how
+long repairs take on average.
+
+00:02:34.960 --> 00:02:38.710
+Say the last three repairs took
+one, two, and three hours.
+
+00:02:38.710 --> 00:02:42.078
+Six hours divided by three
+repairs gives two hours.
+
+00:02:42.348 --> 00:02:45.540
+Mean time to failure describes how long an
+
+00:02:45.540 --> 00:02:47.723
+item is expected to
+operate before failing.
+
+00:02:47.723 --> 00:02:50.348
+Picture the time before a bulb burns out.
+
+00:02:50.618 --> 00:02:53.079
+If past repairs average two hours and the
+
+00:02:53.079 --> 00:02:55.483
+business needs service within one hour,
+
+00:02:55.483 --> 00:02:58.987
+that’s a planning problem. The
+average doesn’t change the goal.
+
+00:02:59.647 --> 00:03:03.916
+Suppose the store’s inventory system
+is worth eighty thousand dollars.
+
+00:03:03.916 --> 00:03:06.149
+Write that down as the asset value.
+
+00:03:06.419 --> 00:03:09.592
+One incident would destroy
+thirty percent of its value.
+
+00:03:09.592 --> 00:03:14.317
+The exposure factor is the fraction
+lost. Move the decimal two places left.
+
+00:03:14.587 --> 00:03:17.020
+Multiply eighty thousand by point three.
+
+00:03:17.020 --> 00:03:20.664
+An easy mental check is that
+ten percent is eight thousand.
+
+00:03:20.664 --> 00:03:22.156
+We need three of those.
+
+00:03:22.426 --> 00:03:25.243
+That’s twenty four thousand
+dollars per incident.
+
+00:03:25.243 --> 00:03:28.013
+Single loss expectancy
+answers the question,
+
+00:03:28.013 --> 00:03:30.488
+how much would we lose
+if this happened once?
+
+00:03:31.148 --> 00:03:33.888
+Keep the same twenty four
+thousand dollar loss.
+
+00:03:33.888 --> 00:03:37.404
+Now imagine an incident that
+happens once every four years.
+
+00:03:37.674 --> 00:03:40.299
+Convert frequency to a yearly rate first.
+
+00:03:40.299 --> 00:03:45.243
+One divided by four is point two five.
+That’s our annual rate of occurrence.
+
+00:03:45.513 --> 00:03:48.321
+Multiply the loss per
+event by events per year.
+
+00:03:48.321 --> 00:03:51.318
+The event units cancel,
+leaving dollars per year.
+
+00:03:51.588 --> 00:03:54.858
+Annualized loss expectancy
+is six thousand dollars.
+
+00:03:54.858 --> 00:03:57.540
+If the question said four times each year,
+
+00:03:57.540 --> 00:04:01.147
+you’d multiply by four instead.
+Listen for that wording.
+
+00:04:01.807 --> 00:04:04.327
+An asset is worth fifty thousand dollars.
+
+00:04:04.327 --> 00:04:07.346
+Each incident costs twenty
+percent of its value.
+
+00:04:07.346 --> 00:04:11.100
+It happens once every two years.
+What’s the annualized loss?
+
+00:04:19.460 --> 00:04:21.267
+Five thousand dollars per year.
+
+00:04:21.267 --> 00:04:25.133
+Twenty percent of fifty thousand
+gives ten thousand per incident.
+
+00:04:25.133 --> 00:04:28.301
+Once every two years cuts
+the annual average in half.
+
+00:04:29.121 --> 00:04:33.217
+On Sunday, we save everything.
+Monday brings a new file called A.
+
+00:04:33.217 --> 00:04:38.126
+Tuesday adds B. Wednesday adds C.
+Picture two different backup schedules.
+
+00:04:38.396 --> 00:04:41.088
+A differential goes back
+to the last full backup.
+
+00:04:41.088 --> 00:04:43.675
+Wednesday’s differential
+already contains A,
+
+00:04:43.675 --> 00:04:46.765
+B, and C. Restore Sunday plus Wednesday.
+
+00:04:47.035 --> 00:04:50.766
+An incremental records only the
+changes since the previous backup.
+
+00:04:50.766 --> 00:04:55.138
+In this chain, Wednesday has C,
+Tuesday has B, and Monday has A.
+
+00:04:55.408 --> 00:04:59.446
+For incrementals, start with Sunday
+and apply every link in order.
+
+00:04:59.446 --> 00:05:03.510
+If Tuesday’s copy is lost,
+Wednesday’s file cannot bring back B.
+
+00:05:04.170 --> 00:05:07.257
+A login is an event. A
+service outage has a
+
+00:05:07.257 --> 00:05:09.872
+harmful result, so it’s an adverse event.
+
+00:05:09.872 --> 00:05:12.911
+The team confirms the
+problem and identifies
+
+00:05:12.911 --> 00:05:15.329
+affected registers. That’s detection.
+
+00:05:15.599 --> 00:05:18.157
+The responders isolate
+an affected register
+
+00:05:18.157 --> 00:05:20.705
+so the problem can’t spread to the others.
+
+00:05:20.705 --> 00:05:23.497
+That immediate limit on
+damage is containment.
+
+00:05:23.767 --> 00:05:27.324
+Next they remove the underlying
+cause, correct the weakness,
+
+00:05:27.324 --> 00:05:31.849
+and check for other affected machines.
+Those verbs point to eradication.
+
+00:05:32.119 --> 00:05:34.369
+Then they restore clean data and test a
+
+00:05:34.369 --> 00:05:37.167
+purchase before reopening.
+That’s recovery.
+
+00:05:37.167 --> 00:05:41.411
+The test matters because a running system
+could still give the wrong answer.
+
+00:05:42.071 --> 00:05:46.090
+Here’s the tradeoff. Restarting a
+register might bring it back quickly.
+
+00:05:46.090 --> 00:05:49.784
+It can also erase the running
+processes that explain the outage.
+
+00:05:50.054 --> 00:05:54.573
+Capture time-sensitive evidence when
+feasible. Document who collected it,
+
+00:05:54.573 --> 00:05:59.326
+when, and what their actions changed. A
+rebuild can overwrite local logs too.
+
+00:05:59.596 --> 00:06:02.557
+After recovery, ask what
+happened, why it happened,
+
+00:06:02.557 --> 00:06:06.365
+and how to prevent another outage.
+That fifth phase is follow-up.
+
+00:06:06.635 --> 00:06:10.298
+An Ishikawa diagram groups
+possible causes into branches,
+
+00:06:10.298 --> 00:06:12.875
+like equipment, people, and procedures.
+
+00:06:12.875 --> 00:06:16.748
+Each branch is a hypothesis.
+Check it against the evidence.
+
+00:06:17.408 --> 00:06:21.590
+For the incident management standard
+in your lecture, remember the order.
+
+00:06:21.590 --> 00:06:24.494
+Part one covers principles,
+part two covers planning
+
+00:06:24.494 --> 00:06:27.890
+and preparation, part
+three covers operations.
+
+00:06:28.160 --> 00:06:32.371
+A question about cardholder data
+points to the payment card standard.
+
+00:06:32.371 --> 00:06:36.160
+Remember a documented response
+plan, designated responders,
+
+00:06:36.160 --> 00:06:38.498
+and at least annual review and testing.
+
+00:06:38.768 --> 00:06:41.412
+For information system
+contingency planning,
+
+00:06:41.412 --> 00:06:43.701
+think NIST eight hundred thirty four.
+
+00:06:43.701 --> 00:06:46.739
+The lecture connects
+continuity of operations with
+
+00:06:46.739 --> 00:06:50.153
+sustaining mission essential
+functions for thirty days.
+
+00:06:50.423 --> 00:06:55.500
+The European agency, ENISA, offers
+guidance on setting up a computer
+
+00:06:55.500 --> 00:07:00.289
+security incident response team.
+Match each organization to its job.
+
+00:07:00.949 --> 00:07:04.324
+Your slides group common
+vulnerability scoring
+
+00:07:04.324 --> 00:07:06.863
+metrics into three
+families. Start with base.
+
+00:07:06.863 --> 00:07:10.363
+Does the issue require
+privileges or user interaction?
+
+00:07:10.363 --> 00:07:14.529
+What can happen to confidentiality,
+integrity, or availability?
+
+00:07:14.799 --> 00:07:17.337
+Suppose a vendor releases a fix tomorrow.
+
+00:07:17.337 --> 00:07:19.876
+The remediation level changed with time.
+
+00:07:19.876 --> 00:07:23.168
+That’s temporal. Report
+confidence belongs here too.
+
+00:07:23.438 --> 00:07:25.736
+Now put the same issue in a hospital,
+
+00:07:25.736 --> 00:07:28.477
+where availability is
+especially important.
+
+00:07:28.477 --> 00:07:32.771
+The organization’s own requirements
+belong to environmental metrics.
+
+00:07:33.041 --> 00:07:36.638
+A different model, DREAD,
+covers damage, reproducibility,
+
+00:07:36.638 --> 00:07:40.099
+exploitability, affected
+users, and discoverability.
+
+00:07:40.099 --> 00:07:44.426
+Reproducing a known problem is different
+from discovering it in the first place.
+
+00:07:45.086 --> 00:07:49.634
+Remote network monitoring, or RMON,
+standardizes traffic measurements.
+
+00:07:49.634 --> 00:07:52.057
+For the math in this chapter, imagine two
+
+00:07:52.057 --> 00:07:55.158
+deviations, negative two and positive two.
+
+00:07:55.428 --> 00:07:58.197
+If the question asks for
+mean squared deviation,
+
+00:07:58.197 --> 00:08:01.807
+do the squaring first. Both
+values become positive four.
+
+00:08:02.077 --> 00:08:05.087
+Add four and four, then
+divide by two measurements.
+
+00:08:05.087 --> 00:08:08.764
+The mean squared deviation is
+four. Don’t take a square root.
+
+00:08:09.034 --> 00:08:13.429
+Mean percentage error keeps the signs.
+A negative ten percent error and a
+
+00:08:13.429 --> 00:08:18.306
+positive ten percent error average to
+zero, even though both predictions missed.
+
+00:08:18.966 --> 00:08:20.678
+The technician disconnects an affected
+
+00:08:20.678 --> 00:08:23.341
+register to protect the rest of the store.
+
+00:08:23.341 --> 00:08:26.700
+The original problem is still
+there. What phase is this?
+
+00:08:32.060 --> 00:08:35.079
+Containment. The clue is
+the purpose of the action.
+
+00:08:35.079 --> 00:08:37.992
+Limiting spread comes
+before removing the cause.
+
+00:08:37.992 --> 00:08:40.860
+Now let’s follow the
+register’s network traffic.
+
+00:08:42.010 --> 00:08:44.221
+Chapter eleven, network forensics.
+
+00:08:44.221 --> 00:08:48.163
+The cashier clicks “view order.”
+The browser asks for a receipt.
+
+00:08:48.163 --> 00:08:51.117
+That web request belongs
+at the application layer.
+
+00:08:51.387 --> 00:08:55.022
+The transport layer uses ports
+to distinguish conversations.
+
+00:08:55.022 --> 00:08:58.387
+TCP keeps track of sequence and delivery.
+
+00:08:58.387 --> 00:09:03.203
+UDP sends datagrams without built-in
+guarantees of delivery or order.
+
+00:09:03.473 --> 00:09:07.492
+The network layer uses IP addresses
+to get packets across networks.
+
+00:09:07.492 --> 00:09:12.232
+A router makes its forwarding decision
+here. Remember layer three for routing.
+
+00:09:12.502 --> 00:09:15.857
+The data link layer delivers a
+frame across the local link.
+
+00:09:15.857 --> 00:09:18.223
+A switch learns MAC addresses.
+
+00:09:18.223 --> 00:09:22.532
+Layer one carries the actual
+electrical, light, or radio signals.
+
+00:09:23.192 --> 00:09:27.914
+What happened to layers five and
+six? Session handles conversations.
+
+00:09:27.914 --> 00:09:30.942
+Presentation handles how
+data is represented.
+
+00:09:30.942 --> 00:09:35.192
+The four layer TCP/IP model
+groups both with application.
+
+00:09:35.462 --> 00:09:37.116
+Transport stays transport.
+
+00:09:37.116 --> 00:09:40.632
+If you see a port number or an
+acknowledgment, think of this layer.
+
+00:09:40.902 --> 00:09:43.421
+The network layer maps
+to the internet layer.
+
+00:09:43.421 --> 00:09:47.527
+ICMP belongs here and carries
+control and error messages.
+
+00:09:47.797 --> 00:09:52.663
+Data link and physical combine into
+network access. A hub repeats signals.
+
+00:09:52.663 --> 00:09:56.618
+A switch forwards local frames.
+A router connects networks.
+
+00:09:57.278 --> 00:10:02.547
+An IPv4 address is thirty two bits.
+Picture four groups of eight bits.
+
+00:10:02.547 --> 00:10:07.001
+Each group, or octet, can run from
+zero to two hundred fifty five.
+
+00:10:07.271 --> 00:10:09.829
+A slash twenty four is CIDR notation.
+
+00:10:09.829 --> 00:10:13.434
+It tells you the first twenty four
+bits form the network prefix.
+
+00:10:13.434 --> 00:10:17.363
+How many bits remain? Thirty two
+minus twenty four leaves eight.
+
+00:10:17.633 --> 00:10:20.297
+IPv6 has a hundred and twenty eight bits.
+
+00:10:20.297 --> 00:10:23.970
+The letters in the address
+are hexadecimal digits,
+
+00:10:23.970 --> 00:10:26.823
+and the double colon
+compresses groups of zeroes.
+
+00:10:27.093 --> 00:10:31.458
+Here’s why this matters. A packet
+can keep the same destination IP
+
+00:10:31.458 --> 00:10:35.667
+while the frame’s destination MAC
+address changes at each routed hop.
+
+00:10:36.327 --> 00:10:39.693
+Imagine the receipt traveling
+inside nested envelopes.
+
+00:10:39.693 --> 00:10:41.568
+Different layers add headers.
+
+00:10:41.568 --> 00:10:45.989
+Together they can tell us the addresses,
+the ports, and the control flags.
+
+00:10:46.259 --> 00:10:48.441
+The payload is what a layer carries.
+
+00:10:48.441 --> 00:10:51.480
+With encrypted web traffic,
+an investigator might
+
+00:10:51.480 --> 00:10:53.845
+see the server address
+and conversation length
+
+00:10:53.845 --> 00:10:55.859
+without seeing the customer’s receipt.
+
+00:10:56.129 --> 00:10:59.667
+A link layer frame can end with
+a trailer for error checking.
+
+00:10:59.667 --> 00:11:04.313
+If a question asks where the information
+being delivered lives, choose payload.
+
+00:11:04.973 --> 00:11:08.118
+The register starts a TCP
+connection with a SYN.
+
+00:11:08.118 --> 00:11:10.695
+It proposes a starting sequence number.
+
+00:11:10.695 --> 00:11:13.281
+Follow the arrow from the
+client to the server.
+
+00:11:13.551 --> 00:11:17.724
+The server acknowledges that number
+and proposes its own starting point.
+
+00:11:17.724 --> 00:11:19.766
+That’s the return arrow, SYN-ACK.
+
+00:11:20.036 --> 00:11:22.181
+The register acknowledges the reply.
+
+00:11:22.181 --> 00:11:25.181
+That final ACK completes
+the three way handshake.
+
+00:11:25.181 --> 00:11:28.467
+Both sides now have a starting
+point for tracking data.
+
+00:11:28.737 --> 00:11:33.881
+To finish sending normally, look for
+FIN. The other side can still send.
+
+00:11:33.881 --> 00:11:39.301
+A reset, RST, ends the connection abruptly.
+URG says the urgent pointer matters.
+
+00:11:39.961 --> 00:11:43.981
+A laptop sends from port fifty
+one thousand to four forty three.
+
+00:11:43.981 --> 00:11:46.711
+The high number is a
+temporary client port.
+
+00:11:46.711 --> 00:11:50.033
+Four forty three suggests
+an encrypted web service.
+
+00:11:50.303 --> 00:11:54.909
+In the reply, the numbers switch places.
+Match the two addresses, both ports,
+
+00:11:54.909 --> 00:11:59.513
+and the transport protocol to follow
+one conversation in both directions.
+
+00:11:59.783 --> 00:12:04.081
+The first range contains well known
+ports. Registered ports follow.
+
+00:12:04.081 --> 00:12:07.845
+Dynamic ports start at forty nine
+thousand one hundred fifty two.
+
+00:12:08.115 --> 00:12:11.586
+Because a port field has sixteen
+bits and starts at zero,
+
+00:12:11.586 --> 00:12:15.750
+sixty five thousand five hundred
+thirty five is the largest value.
+
+00:12:15.750 --> 00:12:19.438
+A port suggests a service.
+Confirm it with other evidence.
+
+00:12:20.098 --> 00:12:23.944
+For classic file transfer, remember
+twenty for active mode data
+
+00:12:23.944 --> 00:12:27.770
+and twenty one for control. The
+next pair is remote access.
+
+00:12:28.040 --> 00:12:31.088
+Twenty two is secure shell.
+Twenty three is Telnet.
+
+00:12:31.088 --> 00:12:33.599
+Keep the lower one with
+the encrypted service.
+
+00:12:33.869 --> 00:12:38.321
+For email, sending a message
+points to SMTP on twenty five.
+
+00:12:38.321 --> 00:12:43.428
+Retrieving messages with post office
+protocol version three points to one ten.
+
+00:12:43.698 --> 00:12:47.015
+A name lookup points
+to DNS on fifty three.
+
+00:12:47.015 --> 00:12:50.959
+An ordinary web request
+often uses HTTP on eighty.
+
+00:12:51.619 --> 00:12:56.132
+Back to our cashier. To retrieve a receipt,
+the browser can send a get request.
+
+00:12:56.402 --> 00:12:58.546
+If it needs only the response headers,
+
+00:12:58.546 --> 00:13:01.479
+such as the last modification
+date, choose head.
+
+00:13:01.479 --> 00:13:04.115
+The response won’t
+include the receipt body.
+
+00:13:04.385 --> 00:13:08.250
+Put creates or replaces the
+resource at a specified address.
+
+00:13:08.250 --> 00:13:12.898
+Post submits data for processing.
+Think of submitting a new order form.
+
+00:13:13.168 --> 00:13:17.350
+Delete requests removal. A request
+alone cannot prove success.
+
+00:13:17.350 --> 00:13:20.963
+Look for the response and the
+application’s record of the change.
+
+00:13:21.623 --> 00:13:25.978
+A connection opens normally. A later
+packet abruptly resets the session.
+
+00:13:25.978 --> 00:13:27.920
+Which flag explains the ending?
+
+00:13:33.280 --> 00:13:37.520
+RST means reset. FIN means
+the sender finished normally.
+
+00:13:37.520 --> 00:13:41.957
+SYN belongs at the beginning, when the
+peers synchronize sequence numbers.
+
+00:13:42.777 --> 00:13:46.787
+In an availability question, identify
+the resource under pressure.
+
+00:13:46.787 --> 00:13:51.762
+A large backlog of unfinished TCP
+handshakes suggests a SYN flood.
+
+00:13:52.032 --> 00:13:54.878
+If new devices can’t get
+addresses because the
+
+00:13:54.878 --> 00:13:58.464
+lease pool is empty,
+consider DHCP starvation.
+
+00:13:58.464 --> 00:14:02.021
+A crowded lecture hall could
+also exhaust a small pool.
+
+00:14:02.291 --> 00:14:04.916
+For a ping flood, the clue is volume.
+
+00:14:04.916 --> 00:14:08.089
+Ping of Death refers
+to oversized messages.
+
+00:14:08.089 --> 00:14:10.868
+Teardrop concerns fragment reassembly.
+
+00:14:10.868 --> 00:14:14.599
+Smurf is associated with
+reflected ICMP traffic.
+
+00:14:14.869 --> 00:14:17.600
+Distributed means many
+sources are involved.
+
+00:14:17.600 --> 00:14:20.407
+A service outage alone
+doesn’t prove intent.
+
+00:14:20.407 --> 00:14:24.018
+Compare the pattern against
+normal demand and other logs.
+
+00:14:24.678 --> 00:14:26.957
+If you want a graphical view of packet
+
+00:14:26.957 --> 00:14:29.822
+headers and protocol
+fields, think Wireshark.
+
+00:14:29.822 --> 00:14:34.688
+The command line capture tools in
+the slides are tcpdump and WinDump.
+
+00:14:34.958 --> 00:14:39.641
+If the question emphasizes intrusion
+detection and alerts, choose Snort.
+
+00:14:39.641 --> 00:14:43.614
+NetWitness is associated with
+traffic and protocol analysis.
+
+00:14:43.884 --> 00:14:47.538
+An authentication log
+records a sign in at nine in
+
+00:14:47.538 --> 00:14:50.067
+the morning, five hours
+behind universal time.
+
+00:14:50.067 --> 00:14:53.546
+Add five hours before comparing
+it to the next record.
+
+00:14:53.816 --> 00:14:58.297
+The order log says fourteen hundred
+universal time. Those times match.
+
+00:14:58.297 --> 00:15:01.076
+Now check the account,
+device, and session.
+
+00:15:01.076 --> 00:15:04.257
+A shared address alone
+cannot identify a person.
+
+00:15:04.917 --> 00:15:08.840
+On the lecture router, read only
+memory holds the startup checks.
+
+00:15:08.840 --> 00:15:12.466
+Flash holds the operating system.
+What about configuration?
+
+00:15:12.736 --> 00:15:16.418
+Nonvolatile memory holds the
+saved startup configuration.
+
+00:15:16.418 --> 00:15:18.500
+The word saved is the giveaway.
+
+00:15:18.770 --> 00:15:21.193
+Ordinary RAM holds the current state,
+
+00:15:21.193 --> 00:15:24.645
+including routing tables
+and possibly recent logs.
+
+00:15:24.645 --> 00:15:28.185
+A restart can erase these
+clues and unsaved changes.
+
+00:15:28.455 --> 00:15:32.744
+At the firewall, a basic packet
+filter checks fields against rules.
+
+00:15:32.744 --> 00:15:36.099
+Stateful inspection also
+considers earlier traffic.
+
+00:15:36.099 --> 00:15:39.922
+Ask whether this reply belongs
+to an existing conversation.
+
+00:15:40.582 --> 00:15:44.245
+For wireless families, remember
+that A uses five gigahertz.
+
+00:15:44.245 --> 00:15:48.890
+B and G use two point four. N can
+use either, with multiple antennas.
+
+00:15:49.159 --> 00:15:53.871
+For the older security schemes, pair
+WEP with R C four and a checksum.
+
+00:15:53.871 --> 00:15:57.918
+Pair original WPA with the
+temporal key integrity protocol.
+
+00:15:58.188 --> 00:16:01.871
+Associate WPA2 with eight
+oh two dot eleven eye.
+
+00:16:01.871 --> 00:16:06.323
+WPA3 personal uses simultaneous
+authentication of equals.
+
+00:16:06.323 --> 00:16:10.435
+Access point records can
+show when a device joined.
+
+00:16:10.705 --> 00:16:13.666
+For cloud applications,
+provider audit logs
+
+00:16:13.666 --> 00:16:16.262
+may tell us what a user actually changed.
+
+00:16:16.262 --> 00:16:20.291
+NIST eight hundred one forty
+five defines cloud computing.
+
+00:16:20.291 --> 00:16:24.058
+NISTIR eight thousand six
+covers forensic challenges.
+
+00:16:24.718 --> 00:16:27.613
+A router must send a packet
+toward a different network.
+
+00:16:27.613 --> 00:16:31.139
+Which field does it normally compare
+with the routes in its table?
+
+00:16:36.499 --> 00:16:41.672
+The destination IP address. A switch
+uses MAC addresses on the local link.
+
+00:16:41.672 --> 00:16:44.018
+A port helps distinguish a service.
+
+00:16:44.018 --> 00:16:47.227
+Now let’s see which running
+program owned that connection.
+
+00:16:48.377 --> 00:16:50.473
+Chapter twelve, memory forensics.
+
+00:16:50.473 --> 00:16:54.800
+Suppose a cashier typed a note about
+the missing order but never saved it.
+
+00:16:54.800 --> 00:16:57.690
+Where might you find that
+text while the machine is on?
+
+00:16:57.960 --> 00:17:02.748
+It might still be in RAM, alongside
+open connections and running processes.
+
+00:17:02.748 --> 00:17:05.027
+Volatile memory depends on power.
+
+00:17:05.027 --> 00:17:08.380
+A later disk image might
+never show the unsaved note.
+
+00:17:08.650 --> 00:17:12.160
+For a question about
+collecting a memory image,
+
+00:17:12.160 --> 00:17:15.525
+remember DumpIt, Belkasoft
+RAM Capturer, and FTK Imager.
+
+00:17:15.525 --> 00:17:19.153
+Collection itself changes
+some memory, so document it.
+
+00:17:19.423 --> 00:17:22.808
+Hash the captured image so
+you can check its integrity.
+
+00:17:22.808 --> 00:17:27.628
+Analyze a working copy. Volatility is
+the analysis framework in this chapter.
+
+00:17:28.288 --> 00:17:33.355
+Imagine numbered mailboxes. Box nine
+hundred contains a card marked forty two.
+
+00:17:33.355 --> 00:17:35.550
+The processor wants to read the card.
+
+00:17:35.820 --> 00:17:38.464
+The memory address register
+holds nine hundred.
+
+00:17:38.464 --> 00:17:42.404
+It tells the computer where to look.
+The letter A stands for address.
+
+00:17:42.674 --> 00:17:46.847
+The memory data register holds forty
+two, the value being transferred.
+
+00:17:46.847 --> 00:17:48.644
+The letter D stands for data.
+
+00:17:48.914 --> 00:17:51.529
+Now write seventeen to that same location.
+
+00:17:51.529 --> 00:17:54.452
+The address register
+still holds nine hundred.
+
+00:17:54.452 --> 00:17:57.878
+Only the value being transferred
+changes to seventeen.
+
+00:17:58.538 --> 00:18:03.384
+Imagine a stack of receipts. Every function
+call puts a temporary frame on top.
+
+00:18:03.384 --> 00:18:06.333
+When the function returns,
+its frame comes off.
+
+00:18:06.603 --> 00:18:09.833
+A shopping cart may need to
+survive many function calls.
+
+00:18:09.833 --> 00:18:12.429
+Dynamically allocated objects on the heap
+
+00:18:12.429 --> 00:18:14.808
+can outlive the function
+that created them.
+
+00:18:15.078 --> 00:18:18.318
+If the program keeps
+allocating carts without
+
+00:18:18.318 --> 00:18:20.443
+releasing unused ones,
+memory use can grow.
+
+00:18:20.443 --> 00:18:24.555
+That’s a possible leak. Growth by
+itself doesn’t establish malware.
+
+00:18:25.215 --> 00:18:29.618
+A process uses a virtual address.
+Hardware needs a physical address.
+
+00:18:29.618 --> 00:18:32.640
+Think of looking up a classroom
+in the campus directory.
+
+00:18:32.910 --> 00:18:37.603
+The memory management unit first checks
+a small cache of recent translations,
+
+00:18:37.603 --> 00:18:42.120
+the translation lookaside buffer. A
+hit supplies the mapping immediately.
+
+00:18:42.390 --> 00:18:45.285
+A miss means the translation
+isn’t in that cache.
+
+00:18:45.285 --> 00:18:49.365
+The system checks the page table.
+Your slides call that a page walk.
+
+00:18:49.635 --> 00:18:54.558
+If the table has a valid, accessible
+page in memory, translation can succeed.
+
+00:18:54.558 --> 00:18:57.596
+If the page is absent,
+a page fault can occur.
+
+00:18:57.596 --> 00:18:59.871
+A miss alone doesn’t prove a fault.
+
+00:19:00.531 --> 00:19:05.127
+Let’s trace the checkout program. In
+the lecture’s Volatility terminology,
+
+00:19:05.127 --> 00:19:07.906
+start with pslist for active processes.
+
+00:19:07.906 --> 00:19:11.115
+Our checkout app has
+process ID four twelve.
+
+00:19:11.385 --> 00:19:15.972
+Switch to pstree for relationships.
+Our app reports parent two oh eight.
+
+00:19:15.972 --> 00:19:18.257
+Was that parent running
+when the app started?
+
+00:19:18.527 --> 00:19:21.104
+The parent is missing
+from the active list.
+
+00:19:21.104 --> 00:19:24.777
+A memory scan with psscan
+might still find its remains.
+
+00:19:24.777 --> 00:19:26.650
+It could simply have exited.
+
+00:19:26.920 --> 00:19:30.814
+Use psxview to compare
+methods of finding processes.
+
+00:19:30.814 --> 00:19:35.618
+A disagreement deserves investigation.
+It doesn’t prove deliberate hiding.
+
+00:19:36.278 --> 00:19:38.797
+A socket record also lists four twelve.
+
+00:19:38.797 --> 00:19:42.037
+Compare timestamps before
+linking it to checkout.
+
+00:19:42.037 --> 00:19:45.303
+Operating systems can
+reuse process identifiers.
+
+00:19:45.573 --> 00:19:50.775
+For a service, remember svcscan.
+For kernel modules, think modscan.
+
+00:19:50.775 --> 00:19:54.927
+The dump tools in the slides
+export module or library data.
+
+00:19:55.197 --> 00:19:58.630
+A region flagged by malfind
+warrants a closer look.
+
+00:19:58.630 --> 00:20:02.399
+Legitimate programs sometimes
+generate executable code.
+
+00:20:02.399 --> 00:20:06.807
+Compare the process family, loaded
+libraries, and network history.
+
+00:20:07.077 --> 00:20:10.135
+A mutex coordinates access
+to a shared resource.
+
+00:20:10.135 --> 00:20:14.193
+Finding one among a program’s
+handles is a clue about behavior.
+
+00:20:14.193 --> 00:20:16.267
+Ordinary programs use them too.
+
+00:20:16.927 --> 00:20:21.043
+A virus attaches to a host. A
+worm can spread independently.
+
+00:20:21.043 --> 00:20:24.989
+If the question stresses
+independent propagation, pick worm.
+
+00:20:25.259 --> 00:20:29.778
+A Trojan disguises its real
+purpose. Spyware monitors activity.
+
+00:20:29.778 --> 00:20:32.397
+Ransomware pressures
+the victim for payment.
+
+00:20:32.667 --> 00:20:36.427
+A logic bomb waits for a condition,
+such as a specific date.
+
+00:20:36.427 --> 00:20:38.185
+Focus on what activates it.
+
+00:20:38.455 --> 00:20:41.638
+Density Scout helps
+prioritize files for review.
+
+00:20:41.638 --> 00:20:45.099
+Compression can also produce
+unusual byte patterns,
+
+00:20:45.099 --> 00:20:48.076
+so check more evidence
+before classifying the file.
+
+00:20:48.736 --> 00:20:52.995
+You have the memory image. Your question
+is who started the checkout program.
+
+00:20:52.995 --> 00:20:55.546
+Which view puts parents
+and children together?
+
+00:21:00.906 --> 00:21:04.223
+Choose pstree. The
+relationship is the point.
+
+00:21:04.223 --> 00:21:08.126
+Use psscan for remnants
+and svcscan for services.
+
+00:21:08.946 --> 00:21:11.206
+A translation is missing from the cache.
+
+00:21:11.206 --> 00:21:13.685
+What should you expect
+next in the lecture model?
+
+00:21:19.045 --> 00:21:22.064
+A page table walk. Think
+of it as opening the
+
+00:21:22.064 --> 00:21:24.439
+full directory after
+checking your short list.
+
+00:21:24.439 --> 00:21:26.799
+The room may still be
+right where you need it.
+
+00:21:27.949 --> 00:21:30.304
+Chapter thirteen, new device forensics.
+
+00:21:30.304 --> 00:21:33.708
+At seven, an employee taps
+unlock in the bookstore app.
+
+00:21:33.708 --> 00:21:35.395
+Can we say the door opened?
+
+00:21:35.665 --> 00:21:39.011
+At seven oh one, the cloud
+service accepts the command.
+
+00:21:39.011 --> 00:21:43.090
+The gateway records traffic. So
+far, we know the command traveled.
+
+00:21:43.360 --> 00:21:45.947
+At seven oh two, the lock reports a jam.
+
+00:21:45.947 --> 00:21:48.745
+The physical result
+differs from the request.
+
+00:21:48.745 --> 00:21:51.935
+We need device evidence
+before saying anyone entered.
+
+00:21:52.205 --> 00:21:55.224
+Compare the door sensor
+with video and local logs.
+
+00:21:55.224 --> 00:21:58.311
+On a smart television, the
+same principle applies.
+
+00:21:58.311 --> 00:22:01.579
+A signed in streaming account
+doesn’t tell you who watched.
+
+00:22:02.239 --> 00:22:06.056
+Start with the shortest range.
+Someone taps a phone at checkout.
+
+00:22:06.056 --> 00:22:10.711
+Near field communication works over a
+few centimeters. The lecture uses four.
+
+00:22:10.981 --> 00:22:15.279
+A heart rate strap sends readings
+to a bike computer. Think ANT plus.
+
+00:22:15.279 --> 00:22:17.414
+It’s a low power sensor protocol.
+
+00:22:17.414 --> 00:22:20.540
+Frequency alone won’t
+distinguish it from Bluetooth.
+
+00:22:20.810 --> 00:22:24.993
+Zigbee uses the standard shown here
+for low power sensor networks.
+
+00:22:24.993 --> 00:22:30.430
+Z Wave is common in home automation,
+including locks. Their ranges overlap.
+
+00:22:30.700 --> 00:22:35.200
+A remote farm sensor must reach across
+several kilometers. Think LoRa.
+
+00:22:35.200 --> 00:22:39.085
+The slides give ten to fifteen
+kilometers in rural settings
+
+00:22:39.085 --> 00:22:42.311
+and one to five in cities,
+depending on conditions.
+
+00:22:42.971 --> 00:22:46.644
+Remember RuBee when the environment
+includes metal or liquids.
+
+00:22:46.644 --> 00:22:50.335
+That clue is more useful than
+just hearing the word wireless.
+
+00:22:50.605 --> 00:22:55.182
+A time synchronized mesh of industrial
+sensors suggests WirelessHART.
+
+00:22:55.182 --> 00:22:58.974
+The lecture places it in the
+two point four gigahertz band.
+
+00:22:59.244 --> 00:23:01.734
+MiWi is associated with
+Microchip, peer to peer
+
+00:23:01.734 --> 00:23:05.193
+communication, heating
+controls, and alarms.
+
+00:23:05.853 --> 00:23:08.545
+A refrigerator sensor publishes a reading
+
+00:23:08.545 --> 00:23:11.410
+of eight degrees under
+a temperature topic.
+
+00:23:11.410 --> 00:23:14.242
+This is the messaging protocol MQTT.
+
+00:23:14.512 --> 00:23:16.407
+The broker receives the message.
+
+00:23:16.407 --> 00:23:19.618
+Think of a campus mailing
+list that forwards
+
+00:23:19.618 --> 00:23:21.343
+messages according to who subscribed.
+
+00:23:21.613 --> 00:23:25.652
+The monitoring app subscribed to that
+topic, so it receives the reading.
+
+00:23:25.652 --> 00:23:28.403
+The sensor doesn’t need
+a list of every display.
+
+00:23:28.673 --> 00:23:33.673
+The slides connect MQTT with pipeline
+monitoring and limited bandwidth.
+
+00:23:33.673 --> 00:23:37.883
+Separate the messaging protocol from
+the radio that carries the data.
+
+00:23:38.543 --> 00:23:41.870
+RIOT targets small devices
+with tight resource limits.
+
+00:23:41.870 --> 00:23:43.733
+Look for low power operation.
+
+00:23:44.003 --> 00:23:48.772
+FreeRTOS is a real time operating
+system for microcontrollers.
+
+00:23:48.772 --> 00:23:51.223
+The letters at the end give you a clue.
+
+00:23:51.493 --> 00:23:53.734
+Zephyr is also a real time system.
+
+00:23:53.734 --> 00:23:57.688
+The Linux Foundation connection
+distinguishes it in the slides.
+
+00:23:57.958 --> 00:24:00.074
+Contiki works with very little memory.
+
+00:24:00.074 --> 00:24:02.820
+Think of street lighting
+and smart city sensors.
+
+00:24:03.480 --> 00:24:05.980
+A wearable records a reading at six ten.
+
+00:24:05.980 --> 00:24:08.557
+Its companion app synchronizes at eight.
+
+00:24:08.557 --> 00:24:12.095
+Which time belongs in the
+timeline of physical activity?
+
+00:24:12.365 --> 00:24:15.827
+Use six ten for measurement.
+Eight is the transfer time.
+
+00:24:15.827 --> 00:24:20.591
+Medical devices, apps, and provider
+systems can each hold different records.
+
+00:24:20.861 --> 00:24:23.967
+In a car, document the vehicle
+identification number,
+
+00:24:23.967 --> 00:24:26.871
+system serial numbers, and software build.
+
+00:24:26.871 --> 00:24:31.097
+Infotainment can retain calls,
+paired phones, and destinations.
+
+00:24:31.367 --> 00:24:35.905
+A saved address tells you a destination
+was entered. To establish arrival,
+
+00:24:35.905 --> 00:24:39.088
+look for recorded movement
+near that place and time.
+
+00:24:39.088 --> 00:24:41.603
+The same distinction matters for drones.
+
+00:24:42.263 --> 00:24:46.003
+A registration number and software
+version describe the drone.
+
+00:24:46.003 --> 00:24:47.945
+Put those under operating data.
+
+00:24:48.215 --> 00:24:51.196
+The planned route and photos
+are user created data.
+
+00:24:51.196 --> 00:24:53.753
+The route goes to the
+library on the right.
+
+00:24:54.023 --> 00:24:58.706
+The actual flight log shows the drone
+turned away before reaching the library.
+
+00:24:58.706 --> 00:25:03.274
+That’s activity data. Compare the times
+with images and controller records.
+
+00:25:03.934 --> 00:25:06.531
+Which record gives the strongest direct
+
+00:25:06.531 --> 00:25:08.427
+evidence of where the drone actually flew?
+
+00:25:13.787 --> 00:25:16.806
+The flight log. The
+waypoint describes intent,
+
+00:25:16.806 --> 00:25:19.316
+and the serial number identifies hardware.
+
+00:25:19.316 --> 00:25:22.587
+You still need separate
+evidence to identify the pilot.
+
+00:25:23.407 --> 00:25:27.657
+A sensor sends data to a broker.
+Several subscribers get the update.
+
+00:25:27.657 --> 00:25:30.668
+Which protocol describes
+this message exchange?
+
+00:25:36.028 --> 00:25:39.317
+MQTT. The broker and topic are decisive.
+
+00:25:39.317 --> 00:25:44.028
+NFC suggests a close tap. LoRa
+suggests long range radio.
+
+00:25:45.178 --> 00:25:47.294
+Chapter ten, mobile forensics.
+
+00:25:47.294 --> 00:25:51.053
+An employee moves a SIM card
+to a replacement phone.
+
+00:25:51.053 --> 00:25:53.938
+Which identifier represents
+the subscription?
+
+00:25:53.938 --> 00:25:58.204
+The international mobile
+subscriber identity, or IMSI.
+
+00:25:58.474 --> 00:26:03.628
+The ICCID identifies the card itself.
+Both numbers can move together.
+
+00:26:03.628 --> 00:26:08.443
+If the question asks about the
+subscriber, look for the S in IMSI.
+
+00:26:08.713 --> 00:26:11.732
+The equipment identifier
+belongs to the handset.
+
+00:26:11.732 --> 00:26:16.261
+The slides also mention the electronic
+serial number for older devices.
+
+00:26:16.261 --> 00:26:18.405
+Changing phones can change the hardware
+
+00:26:18.405 --> 00:26:21.123
+identifier while keeping the subscription.
+
+00:26:21.783 --> 00:26:25.053
+In the classic cellular
+model, the base transceiver
+
+00:26:25.053 --> 00:26:27.240
+station handles the radio
+link with the handset.
+
+00:26:27.510 --> 00:26:30.029
+The mobile switching
+center handles switching.
+
+00:26:30.029 --> 00:26:32.884
+Think of it as directing
+calls through the network.
+
+00:26:33.154 --> 00:26:37.154
+The home location register holds
+subscriber and service information.
+
+00:26:37.154 --> 00:26:41.113
+Remember the difference between a
+radio, a switch, and a database.
+
+00:26:41.383 --> 00:26:45.056
+For the generation sequence in the slides,
+
+00:26:45.056 --> 00:26:47.710
+remember GSM for second generation,
+
+00:26:47.710 --> 00:26:51.578
+EDGE as an enhancement, UMTS
+for third, and LTE for fourth.
+
+00:26:52.238 --> 00:26:55.902
+A photograph of the visible contact
+list is manual acquisition.
+
+00:26:55.902 --> 00:26:58.638
+You can only document
+what the interface shows.
+
+00:26:58.908 --> 00:27:02.543
+An exported list of contact
+records is logical acquisition.
+
+00:27:02.543 --> 00:27:05.964
+You now have structured data
+for a particular category.
+
+00:27:06.234 --> 00:27:11.100
+File system acquisition gives you the
+organization of files and directories.
+
+00:27:11.100 --> 00:27:14.501
+Physical acquisition aims
+at the underlying storage.
+
+00:27:14.771 --> 00:27:18.396
+The lecture distinguishes
+noninvasive and invasive methods,
+
+00:27:18.396 --> 00:27:22.156
+chip off, and microscopic
+examination of memory cells.
+
+00:27:22.156 --> 00:27:26.956
+More access to storage doesn’t guarantee
+readable data if it’s encrypted.
+
+00:27:27.616 --> 00:27:30.222
+Record the phone’s power and lock state.
+
+00:27:30.222 --> 00:27:34.020
+Minimize interaction and avoid
+automatic synchronization.
+
+00:27:34.020 --> 00:27:37.647
+NIST eight hundred one oh
+one covers mobile forensics.
+
+00:27:37.917 --> 00:27:43.532
+On iOS, the slides use a call history
+database and preference files as examples.
+
+00:27:43.532 --> 00:27:47.013
+SQLite databases often
+hold structured records.
+
+00:27:47.013 --> 00:27:49.711
+Actual locations depend on the version.
+
+00:27:49.981 --> 00:27:55.376
+On Android, the data directory holds app
+records. Cache holds reusable copies.
+
+00:27:55.376 --> 00:27:59.703
+In Android debug bridge, the client
+requests, the server coordinates,
+
+00:27:59.703 --> 00:28:02.248
+and the device daemon
+carries out the request.
+
+00:28:02.518 --> 00:28:06.681
+A call record shows a number and
+time. A contact may supply a name.
+
+00:28:06.681 --> 00:28:09.821
+Neither tells you who held
+the handset or what was said.
+
+00:28:10.481 --> 00:28:14.154
+An examiner obtains selected
+contact records through an export.
+
+00:28:14.154 --> 00:28:16.655
+Which level best describes the collection?
+
+00:28:22.015 --> 00:28:24.438
+Logical. A screenshot would be manual.
+
+00:28:24.438 --> 00:28:27.419
+Acquiring underlying
+storage would be physical.
+
+00:28:27.419 --> 00:28:30.323
+Identify what the examiner
+actually received.
+
+00:28:31.473 --> 00:28:36.444
+One last pass. Recovery time looks
+forward. Recovery point looks backward.
+
+00:28:36.444 --> 00:28:38.617
+For annual loss, multiply the cost of one
+
+00:28:38.617 --> 00:28:41.524
+incident by the number expected per year.
+
+00:28:41.794 --> 00:28:46.140
+A switch follows MAC addresses.
+A router follows IP addresses.
+
+00:28:46.140 --> 00:28:50.922
+To connect a socket to a process, check
+the process identifier and the time.
+
+00:28:51.192 --> 00:28:54.557
+A plan records intent. A
+log can show activity.
+
+00:28:54.557 --> 00:28:58.720
+A subscriber, a card, and a handset
+each have a different identity.
+
+00:28:58.990 --> 00:29:03.702
+Now try the timed mock exam without
+notes. Flag uncertain answers.
+
+00:29:03.702 --> 00:29:07.567
+For each miss, explain why the
+closest wrong answer doesn’t fit.
+
+00:29:07.567 --> 00:29:09.390
+That’s your last review list.
+
